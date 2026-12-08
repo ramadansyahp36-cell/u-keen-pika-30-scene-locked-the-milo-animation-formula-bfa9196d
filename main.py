@@ -27,6 +27,8 @@ def check(text):
             raise SystemExit("entry missing %r" % needle)
     if text.count("Milo") < 2:
         raise SystemExit("entry must name Milo in the lock and the scenes")
+    if not text.endswith("."):
+        raise SystemExit("entry must end with a full stop")
     for scene in ("S1", "S2", "S3", "S4"):
         if scene not in text:
             raise SystemExit("entry missing scene %s" % scene)
